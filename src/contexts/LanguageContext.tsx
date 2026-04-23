@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from 'react';
+import { createContext, useState, useCallback } from 'react';
 import type { ReactNode } from 'react';
 
 export type Lang = 'th' | 'en';
@@ -8,7 +8,7 @@ interface LanguageContextType {
   toggleLang: () => void;
 }
 
-const LanguageContext = createContext<LanguageContextType>({
+export const LanguageContext = createContext<LanguageContextType>({
   lang: 'th',
   toggleLang: () => {},
 });
@@ -22,6 +22,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLang((prev) => {
       const next: Lang = prev === 'th' ? 'en' : 'th';
       localStorage.setItem('lang', next);
+      document.documentElement.lang = next;
       return next;
     });
   }, []);
@@ -31,8 +32,4 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       {children}
     </LanguageContext.Provider>
   );
-}
-
-export function useLang() {
-  return useContext(LanguageContext);
 }

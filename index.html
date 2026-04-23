@@ -1,11 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo_1-1_1.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="MOTIONSIX STUDIO - Building games, events, and immersive experiences with cutting-edge technology" />
+    <meta name="description" content="MOTIONSIX STUDIO - สร้างเกม อีเวนต์ และประสบการณ์ดิจิทัลด้วยเทคโนโลยีล้ำสมัย | Building games, events, and immersive experiences" />
     <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href="https://www.motionsixstudio.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.motionsixstudio.com/" />
+    <meta property="og:title" content="MOTIONSIX STUDIO - Games, Events & Immersive Experiences" />
+    <meta property="og:description" content="สร้างเกม อีเวนต์ และประสบการณ์ดิจิทัลด้วยเทคโนโลยีล้ำสมัย" />
+    <meta property="og:image" content="https://www.motionsixstudio.com/logo_1-1_3.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MOTIONSIX STUDIO - Games, Events & Immersive Experiences" />
+    <meta name="twitter:description" content="สร้างเกม อีเวนต์ และประสบการณ์ดิจิทัลด้วยเทคโนโลยีล้ำสมัย" />
+    <meta name="twitter:image" content="https://www.motionsixstudio.com/logo_1-1_3.png" />
+
     <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +31,8 @@
         var t = localStorage.getItem('theme');
         if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('lang');
+        if (l) document.documentElement.lang = l;
       })();
     </script>
   </head>

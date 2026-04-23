@@ -1,6 +1,6 @@
 import { useEffect, useCallback, useState, useRef } from 'react';
 import type { ClientData } from '../data/portfolios';
-import { useLang } from '../contexts/LanguageContext';
+import { useLang } from '../contexts/useLang';
 import { tx } from '../data/translations';
 
 interface Props {

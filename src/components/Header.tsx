@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from 'react';
-import { useLang } from '../contexts/LanguageContext';
+import { useLang } from '../contexts/useLang';
 import { tx } from '../data/translations';
 
 const LOGO_DARK = "/Logo/Logo_W.svg";
@@ -91,6 +91,13 @@ function Header() {
   );
 
   return (
+    <>
+    <a
+      href="#services"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-999 focus:px-4 focus:py-2 focus:bg-info focus:text-white focus:rounded-lg focus:montserrat-500 focus:text-sm focus:shadow-lg"
+    >
+      {lang === 'th' ? 'ข้ามไปยังเนื้อหา' : 'Skip to content'}
+    </a>
     <header className="sticky top-0 bg-base-100/70 backdrop-blur border-b border-base-300 z-50 transition-colors duration-300">
       <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
         <a href="#" className="flex items-center" aria-label="MOTIONSIX STUDIO home">
@@ -112,7 +119,7 @@ function Header() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" />
               </svg>
             </div>
-            <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-xl bg-base-200 border border-base-300 rounded-lg w-52">
+            <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-1 p-2 shadow-xl bg-base-200 border border-base-300 rounded-lg w-52">
               <li>
                 <a href="#services" className="text-base-content hover:bg-info/20 hover:text-info montserrat-500 py-3">
                   {tx.nav.services[lang]}
@@ -146,6 +153,7 @@ function Header() {
         </div>
       </div>
     </header>
+    </>
   );
 }
 

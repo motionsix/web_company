@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLang } from '../contexts/LanguageContext';
+import { useLang } from '../contexts/useLang';
 import { tx } from '../data/translations';
 
 const servicesMeta = [

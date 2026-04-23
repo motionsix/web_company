@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { clients } from '../data/portfolios';
 import type { ClientData } from '../data/portfolios';
 import PortfolioModal from './PortfolioModal';
-import { useLang } from '../contexts/LanguageContext';
+import { useLang } from '../contexts/useLang';
 import { tx } from '../data/translations';
 
 function Clients() {
@@ -30,31 +30,29 @@ function Clients() {
         </div>
 
         {/* Client grid */}
-        <div className="flex justify-center">
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-4 md:gap-5 max-w-fit mx-auto">
-            {clients.map((client) => (
-              <button
-                key={client.name.en}
-                type="button"
-                onClick={() => setSelectedClient(client)}
-                className="group relative aspect-square client-card rounded-2xl p-3 md:p-4 flex items-center justify-center border border-base-content/8 transition-all duration-300 hover:border-accent/30 hover:shadow-xl hover:shadow-accent/10 hover:-translate-y-1.5 hover:scale-105 cursor-pointer"
-              >
-                <div className="w-full h-full flex items-center justify-center">
-                  <img
-                    src={client.logo}
-                    alt={`${client.name[lang]} logo`}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-w-full max-h-full object-contain transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-110"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                      e.currentTarget.parentElement!.innerHTML = `<span class="text-xs text-base-content/50 montserrat-400 text-center">${client.name[lang]}</span>`;
-                    }}
-                  />
-                </div>
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-wrap justify-center gap-4 md:gap-5 max-w-5xl mx-auto">
+          {clients.map((client) => (
+            <button
+              key={client.name.en}
+              type="button"
+              onClick={() => setSelectedClient(client)}
+              className="group relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 client-card rounded-2xl p-3 md:p-4 flex items-center justify-center border border-base-content/8 transition-all duration-300 hover:border-accent/30 hover:shadow-xl hover:shadow-accent/10 hover:-translate-y-1.5 hover:scale-105 cursor-pointer"
+            >
+              <div className="w-full h-full flex items-center justify-center">
+                <img
+                  src={client.logo}
+                  alt={`${client.name[lang]} logo`}
+                  loading="lazy"
+                  decoding="async"
+                  className="max-w-full max-h-full object-contain transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-110"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    e.currentTarget.parentElement!.innerHTML = `<span class="text-xs text-base-content/50 montserrat-400 text-center">${client.name[lang]}</span>`;
+                  }}
+                />
+              </div>
+            </button>
+          ))}
         </div>
 
         {/* Hint text */}
