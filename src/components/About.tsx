@@ -1,10 +1,19 @@
+import type { ReactNode } from 'react';
 import { useLang } from '../contexts/useLang';
 import { tx } from '../data/translations';
+
+// Static map so Tailwind JIT picks up these classes (dynamic class strings are not detected)
+const CAPABILITY_COLORS = {
+  info: 'bg-info/10 text-info',
+  secondary: 'bg-secondary/10 text-secondary',
+  accent: 'bg-accent/10 text-accent',
+} as const;
+type CapabilityColor = keyof typeof CAPABILITY_COLORS;
 
 function About() {
   const { lang } = useLang();
 
-  const capabilities = [
+  const capabilities: Array<{ icon: ReactNode; label: string; color: CapabilityColor }> = [
     {
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -101,7 +110,7 @@ function About() {
               key={cap.label}
               className="group relative rounded-2xl border border-base-content/5 bg-base-100/60 backdrop-blur-sm p-6 text-center transition-all duration-300 hover:border-base-content/10 hover:shadow-lg hover:-translate-y-0.5"
             >
-              <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl bg-${cap.color}/10 text-${cap.color} mb-4 transition-transform duration-300 group-hover:scale-110`}>
+              <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl ${CAPABILITY_COLORS[cap.color]} mb-4 transition-transform duration-300 group-hover:scale-110`}>
                 {cap.icon}
               </div>
               <p className="montserrat-500 text-sm text-base-content">{cap.label}</p>

@@ -31,3 +31,12 @@ dist.zip
 *.njsproj
 *.sln
 *.sw?
+
+# Deploy manifest (tracks which files were uploaded)
+.deploy-manifest.json
+
+# Work that is not public yet
+_hidden/
+
+# Astro generated types
+.astro/

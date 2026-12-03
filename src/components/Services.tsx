@@ -4,7 +4,7 @@ import { tx } from '../data/translations';
 
 const servicesMeta = [
   {
-    image: '/services/immersive.jpg',
+    image: '/services/immersive.webp',
     gradient: 'from-info/80 to-info/20',
     accent: 'info',
     icon: (
@@ -14,7 +14,7 @@ const servicesMeta = [
     ),
   },
   {
-    image: '/services/interactive.jpg',
+    image: '/services/interactive.webp',
     gradient: 'from-accent/80 to-accent/20',
     accent: 'accent',
     icon: (
@@ -24,7 +24,7 @@ const servicesMeta = [
     ),
   },
   {
-    image: '/services/digital.jpg',
+    image: '/services/digital.webp',
     gradient: 'from-secondary/80 to-secondary/20',
     accent: 'secondary',
     icon: (
@@ -38,17 +38,19 @@ const servicesMeta = [
 interface ServiceCardProps {
   title: string;
   description: string;
+  capabilities: readonly string[];
   image: string;
   gradient: string;
   accent: string;
   icon: React.ReactNode;
+  ask: string;
 }
 
-function ServiceCard({ title, description, image, gradient, icon }: ServiceCardProps) {
+function ServiceCard({ title, description, capabilities, image, gradient, icon, ask }: ServiceCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div className="group relative rounded-2xl overflow-hidden h-72 md:h-80 cursor-pointer ring-1 ring-base-content/5 transition-all duration-500 hover:ring-base-content/10 hover:shadow-2xl hover:-translate-y-1">
+    <a href="#contact" className="group relative block rounded-2xl overflow-hidden h-100 md:h-116 ring-1 ring-base-content/5 transition-all duration-500 hover:ring-base-content/10 hover:shadow-2xl hover:-translate-y-1">
       {!imgFailed ? (
         <img
           src={image}
@@ -72,7 +74,7 @@ function ServiceCard({ title, description, image, gradient, icon }: ServiceCardP
           </div>
         </div>
       )}
-      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent group-hover:from-black/90 transition-all duration-500" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/95 from-35% via-black/75 via-65% to-black/10" />
       <div className="relative h-full flex flex-col justify-end p-5 md:p-7">
         <div className={`inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm text-white mb-3 transition-transform duration-500 group-hover:scale-110`}>
           {icon}
@@ -80,11 +82,25 @@ function ServiceCard({ title, description, image, gradient, icon }: ServiceCardP
         <h3 className="text-lg md:text-2xl montserrat-600 text-white mb-2 transition-transform duration-500 group-hover:translate-y-[-4px]">
           {title}
         </h3>
-        <p className="text-xs md:text-sm montserrat-300 text-white/70 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:translate-y-3 md:group-hover:translate-y-0 transition-all duration-500 line-clamp-3">
+        <p className="text-xs md:text-sm montserrat-400 text-white/85 mb-3 line-clamp-6">
           {description}
         </p>
+        <div className="flex flex-wrap gap-1.5">
+          {capabilities.map((cap) => (
+            <span
+              key={cap}
+              className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] md:text-xs montserrat-400 bg-white/10 backdrop-blur-sm text-white/90 border border-white/15"
+            >
+              {cap}
+            </span>
+          ))}
+        </div>
+        <span className="mt-4 inline-flex items-center gap-2 text-sm montserrat-600 text-white">
+          {ask}
+          <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+        </span>
       </div>
-    </div>
+    </a>
   );
 }
 
@@ -120,10 +136,12 @@ function Services() {
               key={item.title}
               title={item.title}
               description={item.description[lang]}
+              capabilities={item.capabilities}
               image={servicesMeta[i].image}
               gradient={servicesMeta[i].gradient}
               accent={servicesMeta[i].accent}
               icon={servicesMeta[i].icon}
+              ask={tx.services.ask[lang]}
             />
           ))}
         </div>

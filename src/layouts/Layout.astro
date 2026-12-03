@@ -1,0 +1,141 @@
+---
+import '../index.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'MotionSix Studio - Games, Events & Immersive Experiences',
+  description = 'MOTIONSIX STUDIO - สร้างเกม อีเวนต์ และประสบการณ์ดิจิทัลด้วยเทคโนโลยีล้ำสมัย | Building games, events, and immersive experiences',
+} = Astro.props;
+
+const SITE = 'https://www.motionsixstudio.com';
+const OG_IMAGE = `${SITE}/logo_1-1_3.png`;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE}#organization`,
+  name: 'MOTIONSIX STUDIO',
+  url: SITE,
+  logo: OG_IMAGE,
+  description: 'Building games, events, and immersive experiences with cutting-edge technology',
+  email: 'motionsixstudio@gmail.com',
+  telephone: ['+66-99-620-5585', '+66-92-634-4491', '+66-98-965-3536'],
+  sameAs: [
+    'https://www.facebook.com/people/Motionsix-Studio/61556910114673/',
+    'https://www.instagram.com/motionsixstudio/',
+  ],
+  address: { '@type': 'PostalAddress', addressCountry: 'TH' },
+};
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': SITE,
+  name: 'MOTIONSIX STUDIO',
+  image: OG_IMAGE,
+  description: 'Creative production studio specializing in immersive experiences, interactive media, and digital platforms',
+  url: SITE,
+  telephone: '+66-99-620-5585',
+  email: 'motionsixstudio@gmail.com',
+  address: { '@type': 'PostalAddress', addressCountry: 'Thailand' },
+  geo: { '@type': 'GeoCoordinates', latitude: 13.7563, longitude: 100.5018 },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '18:00',
+  },
+  priceRange: '$$',
+};
+
+const services = [
+  { type: 'Immersive Experience', desc: 'Create immersive and memorable experiences with cutting-edge technology including AR, VR, and interactive installations' },
+  { type: 'Interactive Media', desc: 'Develop creative and engaging interactive media for events, exhibitions, and digital experiences' },
+  { type: 'Digital Platform Solutions', desc: 'Design and develop digital platforms tailored for business and events, including event registration, QR check-in, and lucky draw systems' },
+].map((s) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: s.type,
+  provider: { '@type': 'Organization', name: 'MOTIONSIX STUDIO' },
+  description: s.desc,
+  areaServed: { '@type': 'Country', name: 'Thailand' },
+}));
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE}#services` },
+    { '@type': 'ListItem', position: 3, name: 'About', item: `${SITE}#about` },
+    { '@type': 'ListItem', position: 4, name: 'Contact', item: `${SITE}#contact` },
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE}#website`,
+  url: SITE,
+  name: 'MOTIONSIX STUDIO',
+  description: 'Building games, events, and immersive experiences',
+  publisher: { '@id': `${SITE}#organization` },
+  inLanguage: ['th', 'en'],
+};
+
+const allSchemas = [organizationSchema, localBusinessSchema, ...services, breadcrumbSchema, websiteSchema];
+---
+
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo_1-1_1.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href={SITE + '/'} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={SITE + '/'} />
+    <meta property="og:title" content="MOTIONSIX STUDIO - Games, Events & Immersive Experiences" />
+    <meta property="og:description" content="สร้างเกม อีเวนต์ และประสบการณ์ดิจิทัลด้วยเทคโนโลยีล้ำสมัย" />
+    <meta property="og:image" content={OG_IMAGE} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MOTIONSIX STUDIO - Games, Events & Immersive Experiences" />
+    <meta name="twitter:description" content="สร้างเกม อีเวนต์ และประสบการณ์ดิจิทัลด้วยเทคโนโลยีล้ำสมัย" />
+    <meta name="twitter:image" content={OG_IMAGE} />
+
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title}</title>
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <script is:inline>
+      (function() {
+        var t = localStorage.getItem('theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('lang');
+        if (l) document.documentElement.lang = l;
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

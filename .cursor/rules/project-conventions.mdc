@@ -1,0 +1,36 @@
+---
+description: Core project conventions for MOTIONSIX STUDIO website
+alwaysApply: true
+---
+
+# Project Conventions
+
+## Tech Stack
+- Vite 7 + React 19 + TypeScript + Tailwind CSS v4 + DaisyUI 5
+- No additional UI libraries — use DaisyUI components + Tailwind utilities
+
+## Tailwind v4 Syntax
+```
+✅ bg-linear-to-r, bg-linear-to-br, bg-linear-to-b
+❌ bg-gradient-to-r, bg-gradient-to-br, bg-gradient-to-b
+
+✅ z-999
+❌ z-[999]
+```
+
+## Theme Colors (DaisyUI tokens only)
+- `base-100/200/300/content` for backgrounds and text
+- `info` for primary accent (blue)
+- `accent` for green highlights
+- `secondary` for pink/red highlights
+- Never hardcode hex colors in components — use theme tokens
+
+## Typography
+- Use `montserrat-{100-900}` classes for font weight (defined in index.css)
+- Font stack: Montserrat for EN, Kanit for TH (automatic fallback)
+
+## File Structure
+- Components: `src/components/`
+- Data: `src/data/`
+- Contexts: `src/contexts/`
+- Static assets: `public/`

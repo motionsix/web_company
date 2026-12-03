@@ -15,7 +15,7 @@ export const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || '';
 
 // Initialize Google Analytics
 export const initGA = () => {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined') return;
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || window.gtag) return;
 
   // Load gtag.js
   const script = document.createElement('script');

@@ -1,4 +1,4 @@
-import { createContext, useState, useCallback } from 'react';
+import { createContext, useState, useCallback, useEffect } from 'react';
 import type { ReactNode } from 'react';
 
 export type Lang = 'th' | 'en';
@@ -13,16 +13,29 @@ export const LanguageContext = createContext<LanguageContextType>({
   toggleLang: () => {},
 });
 
+const isBrowser = typeof window !== 'undefined';
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => {
-    return (localStorage.getItem('lang') as Lang) || 'th';
-  });
+  // Always start with 'th' on the server so SSR output is deterministic.
+  // The browser then syncs with localStorage in an effect after hydration.
+  const [lang, setLang] = useState<Lang>('th');
+
+  useEffect(() => {
+    if (!isBrowser) return;
+    const stored = (localStorage.getItem('lang') as Lang | null);
+    if (stored && stored !== lang) {
+      setLang(stored);
+      document.documentElement.lang = stored;
+    }
+  }, [lang]);
 
   const toggleLang = useCallback(() => {
     setLang((prev) => {
       const next: Lang = prev === 'th' ? 'en' : 'th';
-      localStorage.setItem('lang', next);
-      document.documentElement.lang = next;
+      if (isBrowser) {
+        localStorage.setItem('lang', next);
+        document.documentElement.lang = next;
+      }
       return next;
     });
   }, []);
