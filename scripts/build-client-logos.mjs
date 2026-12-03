@@ -51,6 +51,7 @@ const logos = [
   { file: 'Fanta.png' },
   { file: 'Unicharm.png' },
   { file: 'LDD.webp', fix: CLEAN_WHITE },
+  { file: 'ttb.webp' },
 ];
 
 fs.mkdirSync(OUT, { recursive: true });

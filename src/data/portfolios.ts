@@ -109,7 +109,7 @@ export const clients: ClientData[] = [
           en: 'Designed and produced an Interactive Exhibition for the Geo-Informatics and Space Technology Development Agency (GISTDA), blending storytelling of space and geo-informatics technology with interactive media so visitors can experience GISTDA\'s missions firsthand.',
         },
         images: getPortfolioImages('gistda_01'),
-        videos: ['/portfolio-videos/gistda_01_01.mp4', '/portfolio-videos/gistda_01_02.mp4'],
+        videos: ['/portfolio-videos/gistda_01_01.mp4'],
       },
     ],
   },
@@ -195,11 +195,7 @@ export const clients: ClientData[] = [
           en: 'Designed and developed immersive and interactive media for the CPF Foodiversity booth at SX 2026: the Ozone-to-Ocean LED tunnel, telling a story from the forest to the ocean, The Journey train experience, and The Action, a quiz about choosing, cooking, eating and managing food in a sustainable way.',
         },
         images: [...getPortfolioImages('cpf_sx2026_tunnel_01'), ...getPortfolioImages('cpf_foodiversity_01')],
-        videos: [
-          '/portfolio-videos/cpf_sx2026_tunnel_01_01.mp4',
-          '/portfolio-videos/cpf_foodiversity_01_01.mp4',
-          '/portfolio-videos/cpf_foodiversity_01_02.mp4',
-        ],
+        videos: ['/portfolio-videos/cpf_foodiversity_01_01.mp4'],
       },
       {
         title: {
@@ -461,6 +457,7 @@ export const clients: ClientData[] = [
   },
   {
     name: { th: 'ทีทีบี (ttb)', en: 'ttb' },
+    logo: '/clients/tile/ttb.webp',
     color: '#0050F0',
     portfolio: [
       {
