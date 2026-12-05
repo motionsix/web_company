@@ -78,41 +78,50 @@ export const tx = {
     items: [
       {
         title: 'Immersive Experience',
+        tagline: { th: 'เปลี่ยนพื้นที่ให้เป็นอีกโลกหนึ่ง', en: 'Turn any space into another world' },
         description: {
-          th: 'พาผู้ชมก้าวเข้าสู่อีกโลกหนึ่งผ่าน VR/XR, Mixed Reality, Real-time Projection Mapping และ AI Generative Installation ที่เปลี่ยนทุกพื้นที่จริงให้กลายเป็นเวที',
-          en: 'Step into another world through VR/XR, Mixed Reality, real-time projection mapping, and AI generative installations that transform any physical space into a stage.',
+          th: 'พาผู้ชมก้าวเข้าสู่อีกโลกผ่านห้อง LED โค้ง, Projection Mapping แบบเรียลไทม์, VR/XR และ AI Generative Installation ที่เปลี่ยนทุกพื้นที่จริงให้กลายเป็นเวที',
+          en: 'Curved LED rooms, real-time projection mapping, VR/XR and AI generative installations that turn any physical space into a stage.',
         },
         capabilities: [
+          'Immersive LED Room',
+          'Real-time Projection Mapping',
           'VR / XR',
           'Mixed Reality Activity',
           'Interactive Installations',
-          'Real-time Mapping',
           'AI Generative Installation',
         ],
       },
       {
         title: 'Interactive Media',
+        tagline: { th: 'จุดสัมผัสที่ผู้คนอยากเล่น', en: 'Touchpoints people want to play with' },
         description: {
-          th: 'ออกแบบจุดสัมผัสที่ผู้คนอยากเล่นด้วย ตั้งแต่ WebAR, AI Photo Booth, Control System ไปจนถึง AI ที่เปลี่ยนพรอมต์เป็นชิ้นงานจริงและดิจิทัล',
-          en: 'Design touchpoints people want to play with — from WebAR and AI photo booths to control systems and AI tools that turn prompts into physical and digital assets.',
+          th: 'ตั้งแต่พื้นและผนังอินเทอร์แอคทีฟ ตู้คีออสก์จอสัมผัส เกมตรวจจับการเคลื่อนไหว ไปจนถึง AI Photo Booth, WebAR และ Live Message Wall ที่ควบคุมได้ทั้งระบบ',
+          en: 'Interactive floors and walls, touchscreen kiosks, motion-tracking games, AI photo booths, WebAR and live message walls, all run from one control system.',
         },
         capabilities: [
-          'WebAR',
+          'Interactive Floor & Wall',
+          'Touchscreen & Kiosk',
+          'Motion Tracking Game',
           'AI Photo Booth',
+          'WebAR',
+          'Live Message Wall',
           'Control System',
           'AI Prompt to Physical / Digital Asset',
         ],
       },
       {
         title: 'Digital Platform Solutions',
+        tagline: { th: 'ระบบที่ทำให้แคมเปญและอีเวนต์เดินได้', en: 'Systems that run campaigns and events' },
         description: {
-          th: 'พัฒนา Game App, Game Web, Game Simulator และแพลตฟอร์มดิจิทัลที่ตอบโจทย์ทั้งแคมเปญแบรนด์และอีเวนต์ขนาดใหญ่ รวมถึงระบบลงทะเบียน เช็กอินด้วย QR และลุ้นโชค',
-          en: 'Build game apps, web games, simulators, and platforms for campaigns and large events, plus registration, QR check-in, and lucky draws.',
+          th: 'พัฒนาเกมแอป เกมบนเว็บ Game Simulator และแพลตฟอร์มสำหรับแคมเปญแบรนด์และอีเวนต์ขนาดใหญ่ รวมถึงระบบลงทะเบียน เช็กอินด้วย QR และลุ้นโชค',
+          en: 'Game apps, web games, simulators and platforms for brand campaigns and large events, plus registration, QR check-in and lucky draws.',
         },
         capabilities: [
           'Game App',
           'Game Web',
           'Game Simulator',
+          'Mobile Quiz & Campaign',
           'Web Platform',
           'Event Registration & QR Check-in',
           'Lucky Draw System',
