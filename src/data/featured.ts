@@ -31,6 +31,7 @@ const config: FeaturedConfig[] = [
   { id: 'gistda_01', title: 'GISTDA Interactive Exhibition', cover: 4, kind: 'Interactive Exhibition', category: 'exhibition' },
   { id: 'real_bangkok_energy_01', title: 'Real Bangkok Energy 2026', cover: 5, focus: '50% 66%', kind: 'Running Game', category: 'event' },
   { id: 'cpf_foodiversity_01', title: 'CPF SX 2026 — The Journey Foodiversity', cover: 3, kind: 'Immersive Exhibition', category: 'exhibition' },
+  { id: 'cp_lifeexpo_01', title: 'CP Life Expo 2026 — Real Food Beyond Protein', cover: 2, kind: 'Interactive Exhibition', category: 'exhibition' },
   { id: 'true_digital_park_01', title: 'Interactive Floor & Curved LED', cover: 1, kind: 'Interactive Floor', category: 'exhibition' },
   { id: 'worldbank_loykrathong_01', title: 'Digital Loy Krathong & Sky Lantern', cover: 7, kind: 'Interactive Display', category: 'event' },
   { id: 'makro_02', title: 'Makro Wholesale Market 16 — Reunion', cover: 3, focus: '50% 62%', kind: 'Interactive Display', category: 'event' },

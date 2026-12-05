@@ -199,6 +199,18 @@ export const clients: ClientData[] = [
       },
       {
         title: {
+          th: 'CP Life Expo 2026 — Real Food Beyond Protein',
+          en: 'CP Life Expo 2026 — Real Food Beyond Protein',
+        },
+        description: {
+          th: 'พัฒนาสื่อ Interactive สำหรับบูธ "โปรตีนถึงยัง?" ของ CP ในงาน Life Expo 2026 ได้แก่ Protein Scan ที่ให้ผู้ชมสแกนสินค้าเพื่อดูปริมาณโปรตีนและสารอาหารบนจอใหญ่ เกมทัชสกรีน Protein Challenge ให้จัดเมนูอาหาร 3 มื้อแล้วเช็กว่าได้โปรตีนพอหรือยัง และ Body Scan Kiosk ที่แสดงผลการวัดองค์ประกอบร่างกายให้ผู้ร่วมงาน',
+          en: 'Developed interactive media for the CP "Real Food Beyond Protein" booth at Life Expo 2026: Protein Scan, where visitors scan a product to see its protein and nutrients on a large screen; Protein Challenge, a touchscreen game where visitors plan three meals and check if they get enough protein; and a body scan kiosk that shows visitors their body composition results.',
+        },
+        images: getPortfolioImages('cp_lifeexpo_01'),
+        videos: ['/portfolio-videos/cp_lifeexpo_01_01.mp4'],
+      },
+      {
+        title: {
           th: 'CPF Partner Day 2026 — Bubble Wall',
           en: 'CPF Partner Day 2026 — Bubble Wall',
         },
