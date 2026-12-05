@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { useLang } from '../contexts/LanguageContext';
+import { useLang } from '../contexts/useLang';
 import { tx } from '../data/translations';
 
 function Footer() {
@@ -13,6 +13,7 @@ function Footer() {
             © {new Date().getFullYear()} MotionSix Studio. {tx.footer.rights[lang]}
           </p>
           <div className="flex gap-4 md:gap-6">
+            <a href="#work" className="hover:text-info transition-colors">{tx.footer.work[lang]}</a>
             <a href="#services" className="hover:text-info transition-colors">{tx.footer.services[lang]}</a>
             <a href="#about" className="hover:text-accent transition-colors">{tx.footer.about[lang]}</a>
             <a href="#contact" className="hover:text-secondary transition-colors">{tx.footer.contact[lang]}</a>

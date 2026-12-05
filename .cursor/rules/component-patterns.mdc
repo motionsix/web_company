@@ -1,0 +1,40 @@
+---
+description: React component patterns and conventions
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# Component Patterns
+
+## Declaration Style
+```tsx
+// ✅ Function declaration + default export
+function MyComponent() {
+  return <div />;
+}
+export default MyComponent;
+
+// ❌ Arrow function component
+const MyComponent = () => { ... };
+
+// ❌ React.memo wrapper (unless proven performance issue)
+export default memo(MyComponent);
+```
+
+## File Exports
+- One component per file exports ONLY that component as default
+- Hooks must be in separate files (Vite Fast Refresh requirement)
+- Types/interfaces can be co-located if only used by that component
+
+## Component Structure Order
+1. Imports
+2. Types/interfaces (if local)
+3. Constants (if local)
+4. Sub-components (if small and only used here)
+5. Main component function
+6. Default export
+
+## Client Data
+- Client/portfolio data lives in `src/data/portfolios.ts`
+- Access bilingual fields via `client.name[lang]`, `item.title[lang]`, `item.description[lang]`
+- Each client has a `color` field for accent styling

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" role="img" aria-labelledby="title">
+  <title id="title">Maybelline New York</title>
+  <rect width="300" height="96" rx="12" fill="#ffffff"/>
+  <text x="150" y="52" text-anchor="middle" fill="#111111" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="1">MAYBELLINE</text>
+  <text x="150" y="70" text-anchor="middle" fill="#111111" font-family="Arial, sans-serif" font-size="10" letter-spacing="5">NEW YORK</text>
+</svg>

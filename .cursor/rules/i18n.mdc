@@ -1,0 +1,30 @@
+---
+description: Internationalization rules — all text must be bilingual TH/EN
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# i18n Rules
+
+All visible text MUST go through the translation system. Never hardcode Thai or English strings in components.
+
+## How to use
+
+```tsx
+import { useLang } from '../contexts/useLang';
+import { tx } from '../data/translations';
+
+function MyComponent() {
+  const { lang } = useLang();
+  return <h1>{tx.section.title[lang]}</h1>;
+}
+```
+
+## Adding new text
+1. Add bilingual entry in `src/data/translations.ts` with `{ th: '...', en: '...' }`
+2. Reference it via `tx.section.key[lang]` in the component
+
+## Important
+- `useLang` is in `src/contexts/useLang.ts` (NOT in LanguageContext.tsx — Fast Refresh requires separation)
+- `Lang` type is exported from `src/contexts/LanguageContext.tsx`
+- For long bilingual content with markup, use conditional rendering: `{lang === 'th' ? (...) : (...)}`

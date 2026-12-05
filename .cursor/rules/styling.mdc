@@ -1,0 +1,47 @@
+---
+description: Styling conventions — DaisyUI + Tailwind CSS v4
+globs: "**/*.{tsx,css}"
+alwaysApply: false
+---
+
+# Styling Rules
+
+## DaisyUI First
+Use DaisyUI components before custom styling:
+- `btn`, `btn-ghost`, `btn-outline`, `btn-circle`
+- `input`, `textarea`, `input-bordered`
+- `dropdown`, `menu`, `kbd`
+
+## Glass Effect
+Use the `client-card` class for glass-style backgrounds (auto theme-aware):
+```tsx
+// ✅
+<div className="client-card rounded-2xl">
+
+// ❌ Don't manually replicate glass styles
+<div className="bg-white/70 backdrop-blur-sm">
+```
+
+## Section Pattern
+Every section follows this header pattern:
+```tsx
+<span className="inline-block text-xs montserrat-500 tracking-[0.2em] uppercase text-{color} mb-3">
+  {tx.section.subtitle[lang]}
+</span>
+<h2 className="text-3xl md:text-4xl lg:text-5xl montserrat-700 text-base-content">
+  {tx.section.titlePrefix[lang]} <span className="text-{color}">{tx.section.titleHighlight[lang]}</span>
+</h2>
+<div className="mt-4 h-1 w-16 md:w-20 bg-linear-to-r from-{color} to-{color}/30 mx-auto rounded-full" />
+```
+
+## Theme-Aware Logos
+```tsx
+// ✅ Use CSS classes for logo switching
+<img className="logo-dark-only" src="/Logo/Logo_W.svg" />
+<img className="logo-light-only" src="/Logo/Logo_B.svg" />
+```
+
+## Responsive
+- Mobile-first: base → `sm:` → `md:` → `lg:`
+- Text: `text-sm md:text-base lg:text-lg`
+- Spacing: `p-4 md:p-6 lg:p-8`
