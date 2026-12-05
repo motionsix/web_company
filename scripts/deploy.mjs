@@ -87,8 +87,7 @@ function fmtBytes(n) {
 
 async function main() {
   const startedAt = Date.now();
-  const client = new Client(30_000);
-  client.ftp.verbose = false;
+  let client = new Client(30_000);
 
   const files = await walk(distDir);
   const prevManifest = await loadManifest();
@@ -117,7 +116,12 @@ async function main() {
     return;
   }
 
-  try {
+  // Some hosts reset the idle control socket during long uploads (ECONNRESET).
+  // connect() opens a fresh session so the upload loop can recover.
+  async function connect() {
+    client.close();
+    client = new Client(30_000);
+    client.ftp.verbose = false;
     await client.access({
       host: FTP_HOST,
       user: FTP_USER,
@@ -126,6 +130,14 @@ async function main() {
       secure: FTP_SECURE === 'true',
       secureOptions: { rejectUnauthorized: false },
     });
+  }
+
+  // Progress manifest: saved after every file, so a failed run can resume.
+  const progress = { ...prevManifest };
+  const saveProgress = () => writeFile(manifestPath, JSON.stringify(progress, null, 2));
+
+  try {
+    await connect();
     console.log('[deploy] Connected.');
 
     await client.ensureDir(FTP_REMOTE_DIR);
@@ -141,9 +153,21 @@ async function main() {
       for (const item of plan) {
         const remotePath = posix.join(FTP_REMOTE_DIR, item.rel);
         const remoteDir = posix.dirname(remotePath);
-        await client.ensureDir(remoteDir);
-        await client.cd(FTP_REMOTE_DIR);
-        await client.uploadFrom(item.abs, item.rel);
+        for (let attempt = 1; ; attempt++) {
+          try {
+            await client.ensureDir(remoteDir);
+            await client.cd(FTP_REMOTE_DIR);
+            await client.uploadFrom(item.abs, item.rel);
+            break;
+          } catch (err) {
+            if (attempt >= 4) throw err;
+            console.log(`[deploy] ${err?.message ?? err} on ${item.rel} — reconnecting (try ${attempt + 1}/4)`);
+            await new Promise((r) => setTimeout(r, 2000 * attempt));
+            await connect();
+          }
+        }
+        progress[item.rel] = nextManifest[item.rel];
+        await saveProgress();
         uploaded++;
         bytesDone += item.size;
         const pct = totalBytes ? Math.round((bytesDone / totalBytes) * 100) : 100;
