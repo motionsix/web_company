@@ -5,7 +5,7 @@ import PortfolioModal from './PortfolioModal';
 import { useLang } from '../contexts/useLang';
 import { tx } from '../data/translations';
 
-function Clients({ thumbs }: { thumbs: Record<string, string> }) {
+function Clients({ thumbs, large }: { thumbs: Record<string, string>; large: Record<string, string> }) {
   const [selectedClient, setSelectedClient] = useState<ClientData | null>(null);
   const [failedLogos, setFailedLogos] = useState<Set<string>>(new Set());
   const { lang } = useLang();
@@ -103,6 +103,7 @@ function Clients({ thumbs }: { thumbs: Record<string, string> }) {
         <PortfolioModal
           client={selectedClient}
           thumbs={thumbs}
+          large={large}
           onClose={() => setSelectedClient(null)}
         />
       )}

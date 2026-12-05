@@ -24,6 +24,16 @@ const thumbs = Object.fromEntries(
   )
 );
 
+// Smaller copies for the big photo in the gallery: photo URL -> large URL.
+const large = Object.fromEntries(
+  await Promise.all(
+    getGalleryImages().map(async (image) => {
+      const out = await getImage({ src: image, width: Math.min(1600, image.width), format: 'webp', quality: 75 });
+      return [image.src, out.src] as const;
+    })
+  )
+);
+
 const hero = await Promise.all(
   getHeroImages().map(async ({ image, label }) => {
     const widths = [800, 1280, 1920].filter((w) => w <= image.width);
@@ -34,5 +44,5 @@ const hero = await Promise.all(
 ---
 
 <Layout>
-  <App client:visible covers={covers} thumbs={thumbs} hero={hero} />
+  <App client:visible covers={covers} thumbs={thumbs} large={large} hero={hero} />
 </Layout>

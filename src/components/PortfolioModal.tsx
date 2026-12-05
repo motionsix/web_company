@@ -7,6 +7,8 @@ interface Props {
   client: ClientData;
   /** Photo URL -> small preview URL */
   thumbs: Record<string, string>;
+  /** Photo URL -> large copy for the main view */
+  large: Record<string, string>;
   onClose: () => void;
 }
 
@@ -27,6 +29,7 @@ interface GalleryImage {
 interface GalleryProps {
   images: GalleryImage[];
   thumbs: Record<string, string>;
+  large: Record<string, string>;
   title: string;
   /** Listen for the arrow keys on the whole page. */
   useKeys: boolean;
@@ -35,7 +38,7 @@ interface GalleryProps {
 const ARROW =
   'absolute top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/85';
 
-function ImageGallery({ images, thumbs, title, useKeys }: GalleryProps) {
+function ImageGallery({ images, thumbs, large, title, useKeys }: GalleryProps) {
   const { lang } = useLang();
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState<Set<string>>(new Set());
@@ -66,8 +69,11 @@ function ImageGallery({ images, thumbs, title, useKeys }: GalleryProps) {
   // Load the photos on both sides early.
   useEffect(() => {
     if (count < 2) return;
-    for (const step of [1, count - 1]) new Image().src = images[(index + step) % count].src;
-  }, [index, images, count]);
+    for (const step of [1, count - 1]) {
+      const next = images[(index + step) % count].src;
+      new Image().src = large[next] ?? next;
+    }
+  }, [index, images, count, large]);
 
   if (count === 0) return null;
 
@@ -118,7 +124,7 @@ function ImageGallery({ images, thumbs, title, useKeys }: GalleryProps) {
         ) : (
           <img
             key={current.src}
-            src={current.src}
+            src={large[current.src] ?? current.src}
             width={current.width}
             height={current.height}
             alt={`${title} — ${tx.portfolio.image[lang]} ${index + 1}`}
@@ -206,7 +212,7 @@ function VideoPlayer({ url }: { url: string }) {
   );
 }
 
-export default function PortfolioModal({ client, thumbs, onClose }: Props) {
+export default function PortfolioModal({ client, thumbs, large, onClose }: Props) {
   const { lang } = useLang();
 
   const handleKeyDown = useCallback(
@@ -326,6 +332,7 @@ export default function PortfolioModal({ client, thumbs, onClose }: Props) {
                         <ImageGallery
                           images={item.images}
                           thumbs={thumbs}
+                          large={large}
                           title={item.title[lang]}
                           useKeys={client.portfolio.length === 1}
                         />

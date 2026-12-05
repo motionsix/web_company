@@ -19,10 +19,12 @@ interface AppProps {
   covers: Record<string, string>;
   /** Gallery photo URL -> small preview URL */
   thumbs: Record<string, string>;
+  /** Gallery photo URL -> large copy for the main view */
+  large: Record<string, string>;
   hero: HeroSlide[];
 }
 
-export default function App({ covers, thumbs, hero }: AppProps) {
+export default function App({ covers, thumbs, large, hero }: AppProps) {
   useEffect(() => {
     initGA();
   }, []);
@@ -34,10 +36,10 @@ export default function App({ covers, thumbs, hero }: AppProps) {
           <Header />
           <main className="flex-1">
             <Hero slides={hero} />
-            <Work covers={covers} thumbs={thumbs} />
+            <Work covers={covers} thumbs={thumbs} large={large} />
             <Services />
             <CtaBand />
-            <Clients thumbs={thumbs} />
+            <Clients thumbs={thumbs} large={large} />
             <About />
             <Contact />
           </main>

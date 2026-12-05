@@ -13,9 +13,10 @@ const PREVIEW_COUNT = 6;
 interface WorkProps {
   covers: Record<string, string>;
   thumbs: Record<string, string>;
+  large: Record<string, string>;
 }
 
-function Work({ covers, thumbs }: WorkProps) {
+function Work({ covers, thumbs, large }: WorkProps) {
   const { lang } = useLang();
   const [filter, setFilter] = useState<Filter>('all');
   const [expanded, setExpanded] = useState(false);
@@ -134,6 +135,7 @@ function Work({ covers, thumbs }: WorkProps) {
         <PortfolioModal
           client={{ ...selected.client, portfolio: [selected.item] }}
           thumbs={thumbs}
+          large={large}
           onClose={() => setSelected(null)}
         />
       )}
